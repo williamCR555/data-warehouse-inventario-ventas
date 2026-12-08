@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Warehouse para Gestión de Inventario y Ventas — Exploración</title>
+<style>
+:root{--ink:#142b3b;--muted:#627786;--line:#dce6eb;--bg:#f4f8fa;--blue:#167d9a;--teal:#25a78c;--amber:#e5a43b;--red:#c95d56}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}.wrap{max-width:1100px;margin:auto;padding:38px 22px 60px}header{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:700;color:var(--blue)}h1{font-size:32px;line-height:1.12;margin:8px 0}h2{font-size:17px;margin:0 0 18px}.sub,.note{color:var(--muted)}.pill{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 13px;background:#fff;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #19394c08}.metric{font-size:27px;font-weight:700;letter-spacing:-.03em;margin:8px 0 2px}.label{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}.small{font-size:12px;color:var(--muted)}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}.barrow{display:grid;grid-template-columns:95px 1fr 120px;gap:10px;align-items:center;margin:14px 0;font-size:13px}.track{height:12px;border-radius:20px;background:#edf2f4;overflow:hidden}.fill{height:100%;border-radius:20px}.value{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.insight{border-left:3px solid var(--amber);padding:4px 0 4px 13px;margin:14px 0;color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f1dfb8;border-radius:12px;padding:15px 17px;margin-top:14px;color:#695324}.source{margin-top:22px;font-size:12px;color:var(--muted)}a{color:var(--blue)}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}header{align-items:start;flex-direction:column}.barrow{grid-template-columns:80px 1fr 105px}}@media(max-width:450px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:21px}.wrap{padding:25px 13px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div><div class="eyebrow">Data warehouse · exploración</div><h1>Data Warehouse para Gestión de Inventario y Ventas</h1><div class="sub">Exploración del ZIP sintético del repositorio Hariharans1971 · 5.795 filas en 13 tablas</div></div><div class="pill">Dataset educativo · cifras de muestra</div></header>
+<section class="grid">
+<article class="card"><div class="label">Pedidos de venta</div><div class="metric">500</div><div class="small">1.500 líneas de producto</div></article>
+<article class="card"><div class="label">Importe completado</div><div class="metric">8.851.536,12</div><div class="small">Solo pedidos con estado Completed</div></article>
+<article class="card"><div class="label">Unidades disponibles</div><div class="metric">66.346</div><div class="small">900 producto–almacén</div></article>
+<article class="card"><div class="label">Movimientos</div><div class="metric">1.200</div><div class="small">400 por cada tipo</div></article>
+</section>
+<section class="two">
+<article class="card"><h2>Importe de líneas por estado</h2>
+<div class="barrow"><span>Completed</span><div class="track"><div class="fill" style="width:100%;background:var(--teal)"></div></div><span class="value">8.851.536,12</span></div>
+<div class="barrow"><span>Confirmed</span><div class="track"><div class="fill" style="width:53%;background:var(--blue)"></div></div><span class="value">4.690.625,47</span></div>
+<div class="barrow"><span>Pending</span><div class="track"><div class="fill" style="width:52.4%;background:var(--amber)"></div></div><span class="value">4.639.358,68</span></div>
+<div class="barrow"><span>Cancelled</span><div class="track"><div class="fill" style="width:53.4%;background:var(--red)"></div></div><span class="value">4.728.806,15</span></div>
+<div class="insight">El total de todas las líneas es 22.910.326,42. No lo presentes como ventas finalizadas: incluye pedidos pendientes, confirmados y cancelados.</div></article>
+<article class="card"><h2>Composición del historial de movimientos</h2>
+<div class="barrow"><span>Stock In</span><div class="track"><div class="fill" style="width:100%;background:var(--teal)"></div></div><span class="value">400 · 33,3%</span></div>
+<div class="barrow"><span>Stock Out</span><div class="track"><div class="fill" style="width:100%;background:var(--blue)"></div></div><span class="value">400 · 33,3%</span></div>
+<div class="barrow"><span>Adjustment</span><div class="track"><div class="fill" style="width:100%;background:var(--amber)"></div></div><span class="value">400 · 33,3%</span></div>
+<div class="legend"><span><i class="dot" style="background:var(--teal)"></i>Entrada</span><span><i class="dot" style="background:var(--blue)"></i>Salida</span><span><i class="dot" style="background:var(--amber)"></i>Ajuste sin signo conocido</span></div>
+<div class="insight">El archivo registra 18.446 unidades en magnitud. El signo de los ajustes no está definido por el origen.</div></article>
+</section>
+<section class="grid" style="margin-top:14px">
+<article class="card"><div class="label">Valor estimado de stock</div><div class="metric">221.131.704,72</div><div class="small">Cantidad × precio de lista</div></article>
+<article class="card"><div class="label">Productos</div><div class="metric">150</div><div class="small">8 categorías · 20 proveedores</div></article>
+<article class="card"><div class="label">Clientes</div><div class="metric">400</div><div class="small">Datos sintéticos</div></article>
+<article class="card"><div class="label">Cobertura de ventas</div><div class="metric" style="font-size:19px">Ene 2026 — May 2027</div><div class="small">Movimientos: Ene — Sep 2026</div></article>
+</section>
+<div class="notice"><strong>Lectura responsable:</strong> el dataset no especifica moneda. El valor de inventario es una estimación por precio de lista, no costo contable. Las fechas de movimientos cubren un periodo menor que los pedidos y no explican necesariamente el saldo actual. El proyecto se titula Data Warehouse para Gestión de Inventario y Ventas, en coherencia con las tablas analizadas.</div>
+<div class="source">Fuente y esquema: <a href="https://github.com/Hariharans1971/inventory-management-system">repositorio público</a>. Consultas reproducibles en <code>03_exploracion_inventario.sql</code>; perfil y método en <code>05_resultados_exploracion.md</code>.</div>
+</main></body></html>

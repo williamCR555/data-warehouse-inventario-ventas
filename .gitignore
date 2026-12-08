@@ -1,0 +1,5 @@
+# Salidas y datos privados
+*.log
+*.bak
+*.properties.local
+.venv/
